@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CABFLOW · كاب فلو — بلاجن سكتش أب للمطابخ</title>
-<meta name="description" content="بلاجن سكتش أب للمطابخ والدريسنج ووحدات TV: تصميم الكابينة، قايمة القص، عرض السعر وتقارير التصنيع من نفس الملف.">
+<title>CABFLOW · كاب فلو — أداة تصميم وحساب المطابخ</title>
+<meta name="description" content="أداة تصميم وحساب وحدات المطابخ: مقاسات، رسم، قايمة قص، وعدد الألواح والتكلفة.">
 <meta name="theme-color" content="#182638">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- ============ الشريط العلوي ============ -->
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a class="brand" href="#top" aria-label="كاب فلو — الرئيسية">
+<!-- ============================ الشريط العلوي ============================ -->
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand">
       <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
         <rect x="1" y="1" width="38" height="38" rx="11" fill="#182638"/>
         <rect x="8.5" y="9" width="23" height="22" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/>
@@ -24,384 +25,192 @@
         <rect x="13" y="21" width="4" height="1.6" rx=".8" fill="#ef851c"/>
         <rect x="23" y="21" width="4" height="1.6" rx=".8" fill="#ef851c"/>
       </svg>
-      <span class="brand-name" data-brand-en>CABFLOW</span>
-    </a>
+      <div class="brand-txt">
+        <span class="brand-name" id="brandEn">CABFLOW</span>
+        <span class="brand-sub" id="brandTag">أداة تصميم المطابخ</span>
+      </div>
+    </div>
 
-    <nav class="buybar" aria-label="الباقات">
-      <a class="pill pill-hot" href="#pricing" data-pill="m12"><span data-pill-label>اشتراك سنة كاملة</span></a>
-      <a class="pill" href="#pricing" data-pill="m6"><span data-pill-label>اشتراك 6 شهور</span></a>
-      <a class="pill" href="#pricing" data-pill="m3"><span data-pill-label>اشتراك 3 شهور</span><span class="tag">جديد</span></a>
-      <a class="pill pill-soft" href="#pricing">اختار حسب عدد الأجهزة</a>
-      <a class="pill" href="#enterprise">باقة للشركات</a>
-    </nav>
+    <div class="proj-field">
+      <label for="projName">اسم المشروع</label>
+      <input id="projName" type="text" maxlength="48" autocomplete="off" placeholder="مشروع مطبخ">
+    </div>
 
-    <a class="nav-cta" href="#pricing">الباقات</a>
+    <div class="total-chip">
+      <span>الإجمالي</span>
+      <b id="hdrTotal">0</b>
+      <i id="hdrCur">جنيه</i>
+    </div>
 
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menuPanel" aria-label="القائمة">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <div class="appbar-actions">
+      <button id="btnNew" class="btn btn-ghost" type="button">مشروع جديد</button>
+      <button id="btnPrint" class="btn btn-orange" type="button">طباعة / PDF</button>
+    </div>
   </div>
 </header>
 
-<div class="menu-panel" id="menuPanel">
-  <a class="pill pill-hot" href="#pricing" data-pill="m12"><span data-pill-label>اشتراك سنة كاملة</span></a>
-  <a class="pill" href="#pricing" data-pill="m6"><span data-pill-label>اشتراك 6 شهور</span></a>
-  <a class="pill" href="#pricing" data-pill="m3"><span data-pill-label>اشتراك 3 شهور</span></a>
-  <a class="pill pill-soft" href="#pricing">اختار حسب عدد الأجهزة</a>
-  <a class="pill" href="#enterprise">باقة للشركات</a>
-  <a class="pill" href="#demo">شوف البلاجن بيشتغل</a>
-</div>
+<main class="shell">
 
-<main id="top">
-  <div class="container">
-
-    <!-- ============ الهيرو ============ -->
-    <section class="hero">
-      <div class="hero-badge"><b>جديد</b> <span data-text="heroBadge">بلاجن سكتش أب للمطابخ والدريسنج ووحدات TV</span></div>
-      <h1>من الكابينة الأولى لقايمة القص <br><em>تصميم وتكلفة وتقارير</em> <span class="nowrap">في سكتش أب</span></h1>
-      <p class="hero-sub">
-        اختار الكابينة، ظبط المقاس والباب والخامة، وشوف الشكل قدام عينك. ولما تقفل التصميم،
-        يطلع منه عرض سعر وتقارير ورشة وقايمة قص جاهزة للتنفيذ — من غير ما تفتح ملف تاني ولا تعيد المقاسات.
-      </p>
-      <div class="callout">
-        لوح واحد بيتقطع غلط بيكلف أكتر من اشتراك سنة كاملة. البلاجن بيقفل المقاسات والكميات قبل ما الورشة تلمس اللوح.
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#pricing">شوف الباقات واشترك</a>
-        <a class="btn btn-ghost btn-lg" href="#demo">شوف البلاجن بيشتغل إزاي</a>
-      </div>
-      <p class="hero-note">تفعيل على الأجهزة اللي تختارها · مفيش تجديد تلقائي من غير موافقتك</p>
-    </section>
-
-    <!-- ============ شريط التوافق ============ -->
-    <div class="section">
-      <div class="compat">
-        <span>متوافق مع سكتش أب</span>
-        <b class="num-range" data-text="versionRange">2023 – 2027</b>
-        <span class="dot"></span>
-        <span>ولو إصدارك أقدم، كلّمنا قبل ما تشترك</span>
-      </div>
+  <!-- ============================ الوحدات ============================ -->
+  <section class="card">
+    <div class="card-head">
+      <h2>الوحدات</h2>
+      <span class="muted" id="unitCount"></span>
     </div>
-
-    <!-- ============ بانر التليجرام ============ -->
-    <div class="section">
-      <a class="tg-banner" data-contact="telegram" href="#">
-        <svg class="tg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M21.8 4.2 18.7 19c-.2 1-.9 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.7 12.8l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.2 1z"/>
-        </svg>
-        <span class="tg-text">
-          فيديوهات الشرح كاملة على قناة التليجرام
-          <span class="tg-sub">شوف البلاجن بيعمل إيه خطوة بخطوة قبل ما تشترك</span>
-        </span>
-      </a>
+    <div id="tabs" class="tabs" role="tablist" aria-label="وحدات المشروع"></div>
+    <div class="addbar">
+      <span class="addbar-label">أضف وحدة</span>
+      <div id="addBtns" class="addbtns"></div>
     </div>
+  </section>
 
-    <!-- ============ الفيديو ============ -->
-    <section class="section card" id="demo">
-      <div class="section-head">
-        <h2>شوف البلاجن بيشتغل</h2>
-        <p>من أول كابينة لحد تقرير الورشة — فيديو واحد بالصوت</p>
-      </div>
-      <div class="video-wrap">
-        <div class="video-frame" id="videoFrame">
-          <svg viewBox="0 0 1600 900" role="img" aria-label="شكل البلاجن جوه سكتش أب: رسم كابينة وقايمة قطع" style="width:100%;height:100%;display:block">
-            <rect width="1600" height="900" fill="#0d131c"/>
-            <rect x="0" y="0" width="1600" height="54" fill="#16202e"/>
-            <circle cx="1520" cy="27" r="7" fill="#3d4d63"/>
-            <circle cx="1494" cy="27" r="7" fill="#3d4d63"/>
-            <circle cx="1468" cy="27" r="7" fill="#3d4d63"/>
-            <rect x="60" y="16" width="200" height="22" rx="11" fill="#22303f"/>
-            <text x="160" y="32" text-anchor="middle" fill="#7f90a6" font-family="sans-serif" font-size="13">kitchen-mansoura.skp</text>
-            <!-- canvas -->
-            <rect x="150" y="54" width="1450" height="846" fill="#f6f7f9"/>
-            <g stroke="#e3e7ec" stroke-width="1">
-              <path d="M150 200h1450M150 350h1450M150 500h1450M150 650h1450M150 800h1450"/>
-              <path d="M350 54v846M550 54v846M750 54v846M950 54v846M1150 54v846M1350 54v846"/>
-            </g>
-            <!-- side panel -->
-            <rect x="150" y="54" width="330" height="846" fill="#ffffff" stroke="#e3e7ec"/>
-            <text x="175" y="96" fill="#182638" font-family="sans-serif" font-size="17" font-weight="bold">CUT LIST</text>
-            <g fill="#8b96a3" font-family="sans-serif" font-size="12">
-              <text x="175" y="132">K1 · SIDE</text><text x="420" y="132" text-anchor="end">720×560</text>
-              <text x="175" y="162">K1 · SHELF</text><text x="420" y="162" text-anchor="end">680×540</text>
-              <text x="175" y="192">K1 · DOOR</text><text x="420" y="192" text-anchor="end">716×396</text>
-              <text x="175" y="222">K2 · SIDE</text><text x="420" y="222" text-anchor="end">720×560</text>
-              <text x="175" y="252">K2 · DRAWER</text><text x="420" y="252" text-anchor="end">620×140</text>
-              <text x="175" y="282">K3 · TOP</text><text x="420" y="282" text-anchor="end">900×560</text>
-            </g>
-            <path d="M175 306h245" stroke="#eef1f4"/>
-            <text x="175" y="340" fill="#ef851c" font-family="sans-serif" font-size="13" font-weight="bold">TOTAL 14 SHEETS</text>
-            <!-- cabinet elevation -->
-            <g stroke="#182638" stroke-width="3" fill="none" stroke-linejoin="round">
-              <rect x="620" y="300" width="330" height="420"/>
-              <rect x="980" y="300" width="330" height="420"/>
-              <path d="M620 440h330M620 580h330M980 440h330"/>
-              <path d="M700 300v140M870 300v140M1060 300v140M1230 300v140"/>
-            </g>
-            <g stroke="#ef851c" stroke-width="2.5" fill="none">
-              <path d="M620 780h330M620 772v16M950 772v16"/>
-              <path d="M1360 300v420M1352 300h16M1352 720h16"/>
-            </g>
-            <g fill="#ef851c" font-family="sans-serif" font-size="15" font-weight="bold">
-              <text x="785" y="806" text-anchor="middle">1800</text>
-              <text x="1394" y="515" text-anchor="middle">720</text>
-            </g>
-            <!-- floating panel -->
-            <rect x="1090" y="640" width="440" height="180" rx="12" fill="#ffffff" stroke="#e3e7ec"/>
-            <text x="1116" y="678" fill="#182638" font-family="sans-serif" font-size="15" font-weight="bold">OFFER · EGP</text>
-            <g fill="#8b96a3" font-family="sans-serif" font-size="13">
-              <text x="1116" y="708">Boards</text><text x="1504" y="708" text-anchor="end">6,480</text>
-              <text x="1116" y="736">Doors</text><text x="1504" y="736" text-anchor="end">4,200</text>
-              <text x="1116" y="764">Hardware</text><text x="1504" y="764" text-anchor="end">1,950</text>
-            </g>
-            <path d="M1116 782h388" stroke="#eef1f4"/>
-            <text x="1116" y="804" fill="#182638" font-family="sans-serif" font-size="15" font-weight="bold">TOTAL</text>
-            <text x="1504" y="804" text-anchor="end" fill="#ef851c" font-family="sans-serif" font-size="17" font-weight="bold">12,630</text>
-            <!-- toolbar -->
-            <rect x="0" y="54" width="150" height="846" fill="#16202e"/>
-            <g fill="#2a3a4e">
-              <rect x="24" y="84" width="42" height="42" rx="9"/><rect x="24" y="140" width="42" height="42" rx="9"/>
-              <rect x="24" y="196" width="42" height="42" rx="9"/><rect x="24" y="252" width="42" height="42" rx="9"/>
-              <rect x="24" y="308" width="42" height="42" rx="9"/><rect x="24" y="364" width="42" height="42" rx="9"/>
-            </g>
-            <rect x="24" y="84" width="42" height="42" rx="9" fill="#ef851c"/>
-            <g stroke="#8fa2b8" stroke-width="2" fill="none">
-              <path d="M36 150h18M45 141v18"/><path d="M36 206h18M36 215h12"/>
-              <path d="M36 262h18v18H36z"/><path d="M36 320l18 12M54 320l-18 12"/>
-              <path d="M36 378h18M45 378v16"/>
-            </g>
-          </svg>
-          <button class="play-btn" type="button" aria-label="تشغيل الفيديو">
-            <span class="play-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="play-label">▶ تشغيل الشرح</span>
+  <div class="grid">
+
+    <!-- ============================ المحرر ============================ -->
+    <section class="card editor" id="editorCard">
+      <div class="card-head">
+        <h2 id="edTitle">المقاسات</h2>
+        <div class="row-btns">
+          <button id="btnDup" class="icon-btn" type="button" title="نسخ الوحدة" aria-label="نسخ الوحدة">
+            <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 4.2V3.6A1.6 1.6 0 0 0 11.4 2H3.6A1.6 1.6 0 0 0 2 3.6v7.8A1.6 1.6 0 0 0 3.6 13h.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <button id="btnDel" class="icon-btn danger" type="button" title="حذف الوحدة" aria-label="حذف الوحدة">
+            <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3.5 5.5h13M8 5.5V3.8c0-.5.4-.8.8-.8h2.4c.4 0 .8.3.8.8v1.7M5.5 5.5l.7 10.2c0 .6.5 1 1 1h5.6c.5 0 1-.4 1-1l.7-10.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
         </div>
       </div>
-      <p class="video-note" id="videoNote">
-        مكان الفيديو التوضيحي — لسه مرفوعش. لما يبقى جاهز، ضيف لينك الفيديو في ملف الإعدادات: <code>js/config.js</code> ← <code>videoUrl</code>
-      </p>
+
+      <div class="fields">
+        <div class="field span2">
+          <label for="fName">اسم الوحدة</label>
+          <input id="fName" type="text" maxlength="40" autocomplete="off">
+        </div>
+
+        <div class="field span2">
+          <label for="fType">نوع الوحدة</label>
+          <select id="fType"></select>
+        </div>
+
+        <div class="field num">
+          <label for="fW">العرض <small>سم</small></label>
+          <input id="fW" type="number" inputmode="decimal" step="1">
+        </div>
+        <div class="field num">
+          <label for="fH">الارتفاع <small>سم</small></label>
+          <input id="fH" type="number" inputmode="decimal" step="1">
+        </div>
+        <div class="field num">
+          <label for="fD">العمق <small>سم</small></label>
+          <input id="fD" type="number" inputmode="decimal" step="1">
+        </div>
+
+        <div class="field num">
+          <label for="fPlinth">ارتفاع القاعدة <small>سم</small></label>
+          <input id="fPlinth" type="number" inputmode="decimal" step="1">
+        </div>
+        <div class="field num">
+          <label for="fThick">سمك اللوح <small>مم</small></label>
+          <input id="fThick" type="number" inputmode="numeric" step="1">
+        </div>
+        <div class="field num">
+          <label for="fShelves">عدد الرفوف</label>
+          <input id="fShelves" type="number" inputmode="numeric" step="1">
+        </div>
+
+        <div class="field">
+          <label for="fDoors">الأبواب</label>
+          <select id="fDoors"></select>
+        </div>
+        <div class="field num" id="wrapDrawers">
+          <label for="fDrawers">عدد الأدراج</label>
+          <input id="fDrawers" type="number" inputmode="numeric" step="1">
+        </div>
+        <div class="field">
+          <label for="fMat">الخامة</label>
+          <select id="fMat"></select>
+        </div>
+
+        <div class="field span2 check">
+          <label class="switch">
+            <input id="fBack" type="checkbox">
+            <span>ضهر الوحدة (لوح 3 مم)</span>
+          </label>
+        </div>
+      </div>
+
+      <p class="note" id="editorNote"></p>
     </section>
 
-    <!-- ============ المميزات ============ -->
-    <section class="section card" id="features">
-      <div class="section-head">
-        <h2>بيشتغل على كل شغل الورشة</h2>
-        <p>نفس الطريقة في المطبخ والدريسنج ووحدة TV — مكتبة واحدة وتقارير واحدة</p>
-      </div>
-      <div class="features">
-
-        <article class="feature">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M9 4v8M15 12v8"/></svg></div>
-          <h3>المطابخ</h3>
-          <p>كابينات سفلية وعلوية وطولية، بأدراج ورفوف وأبواب. تسحب الكابينة، تظبط مقاسها، وتكمّل الصف كله.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 9h14M5 15h14M12 9v10"/></svg></div>
-          <h3>الدريسنج وغرف النوم</h3>
-          <p>وحدات مفتوحة ومقفولة، أرفف وأدراج وحوامل تعليق، بمقاسات تتظبط على الفراغ اللي قدامك بالظبط.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="11" rx="1.5"/><path d="M9 17v3M15 17v3M6 20h12M7 10h6"/></svg></div>
-          <h3>وحدات TV</h3>
-          <p>الوحدة كاملة بفتحات الأجهزة والأدراج والأرفف، وتطلع بشكل نهائي ينفع تبعته للعميل على الواتساب.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></div>
-          <h3>المينيفكس والتجميع</h3>
-          <p>أماكن الحفر والمفصلات والمينيفكس محسوبة على التصميم نفسه، فالورشة بتحفر من غير ما ترجعلك.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 16.5h5"/></svg></div>
-          <h3>الأبواب والخامات</h3>
-          <p>تغيّر نوع الباب والخامة واللون، وتشوف الفرق على الوحدة قبل ما تقرر، والمكتبة بتفضل محفوظة لشغلك.</p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/><path d="M7 5v7M13 12v7M17 5v7"/></svg></div>
-          <h3>القص والتقارير</h3>
-          <p>قايمة قص وتقرير ورشة وتكلفة تصنيع وعرض سعر، تتصدّر CSV أو PDF وتوصل للورشة زي ما هي.</p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ============ طريقة الشغل ============ -->
-    <section class="section card" id="workflow">
-      <div class="section-head">
-        <h2>من التصميم للتسليم في ٣ خطوات</h2>
-        <p>نفس الملف بيكمّل معاك لحد آخر لوح في الورشة</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">١</div>
-          <div>
-            <h3>صمّم وعدّل قدام العميل</h3>
-            <p>اختار الكابينة وعدّل المقاس والباب والخامة، والتعديل بيبان على الشاشة في نفس اللحظة. العميل بيشوف ويوافق وهو قاعد.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">٢</div>
-          <div>
-            <h3>اطلع الكميات والتكلفة</h3>
-            <p>حصر كميات وتكلفة تصنيع وعرض سعر من نفس التصميم، بأسعار الخامات اللي انت محددها — مش بأسعار تقديرية.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">٣</div>
-          <div>
-            <h3>سلّم الورشة شغل جاهز</h3>
-            <p>قايمة قص واستيكرات قطع وشرايط ومنفكس. الورشة بتنفّذ من الورق، ومش محتاجة تكلمك على كل مقاس.</p>
+    <!-- ============================ الرسم ============================ -->
+    <section class="card">
+      <div class="card-head">
+        <h2>الرسم</h2>
+        <div class="card-head-tools">
+          <span class="muted" id="drawMeta"></span>
+          <div class="seg" id="viewSeg" role="group" aria-label="عرض الأبواب">
+            <button type="button" class="seg-btn on" data-view="closed">مقفول</button>
+            <button type="button" class="seg-btn" data-view="open">مفتوح</button>
           </div>
         </div>
       </div>
-      <div class="outputs">
-        <span class="outputs-title">اللي بيطلع من التصميم:</span>
-        <div class="chips">
-          <span class="chip">قايمة قص</span>
-          <span class="chip">عرض سعر</span>
-          <span class="chip">تقرير تصنيع</span>
-          <span class="chip">تقرير ورشة تجميع</span>
-          <span class="chip">استيكرات القطع</span>
-          <span class="chip">تصدير PDF</span>
-          <span class="chip">تصدير CSV</span>
-        </div>
+      <div class="figs">
+        <figure class="fig">
+          <figcaption>منظر أمامي <span class="fig-sub">مقاسات بالسم</span></figcaption>
+          <div id="svgElev" class="svg-box"></div>
+        </figure>
+        <figure class="fig">
+          <figcaption>مسقط أفقي <span class="fig-sub">العمق</span></figcaption>
+          <div id="svgPlan" class="svg-box"></div>
+        </figure>
       </div>
+      <div id="warnBox"></div>
     </section>
-
-    <!-- ============ الباقات ============ -->
-    <section class="section card" id="pricing">
-      <div class="pricing-head">
-        <h2>اختار المدة وعدد الأجهزة</h2>
-        <p class="pricing-sub">نفس المميزات في كل الباقات — الفرق في المدة وسعر الجهاز</p>
-      </div>
-
-      <div style="text-align:center">
-        <div class="devices" id="devices" role="group" aria-label="عدد الأجهزة"></div>
-        <p class="devices-note">العدد شامل جهازك الأساسي · كل جهاز إضافي بيتحسب بسعره حسب المدة</p>
-      </div>
-
-      <div class="plans" id="plans"></div>
-
-      <div class="included">
-        <h4>وفي كل الباقات</h4>
-        <ul>
-          <li>ترخيص للأجهزة اللي اخترتها</li>
-          <li>كل مميزات البلاجن طول مدة الاشتراك</li>
-          <li>تحديثات البلاجن طول المدة</li>
-          <li>قناة التليجرام للمشتركين</li>
-          <li>دعم على الواتساب في مشاكل التشغيل</li>
-          <li>ملفات مشاريعك بتفضل ملكك</li>
-        </ul>
-      </div>
-
-      <p class="terms" data-text="plansNote">الأسعار بالجنيه المصري. التجديد بعد أول سنة بيتحسب بسعر التجديد وقتها.</p>
-    </section>
-
-    <!-- ============ للشركات ============ -->
-    <section class="section enterprise" id="enterprise">
-      <span class="eyebrow">للمصانع والمعارض والورش الكبيرة</span>
-      <h2>عندك فريق ومحتاج البلاجن على نظام شغلك؟</h2>
-      <p>لو عدد المصممين عندك كبير، أو عندك مصنع بيشتغل بمعايير ثابتة، بنعمل باقة على مقاس شغلك: عدد أجهزة على قد الفريق، ومكتبة خامات وأكواد خاصة بيك.</p>
-      <div class="ent-grid">
-        <div class="ent-card">
-          <h3>فريقك كله على نفس النظام</h3>
-          <p>عدد الأجهزة على حسب عدد المصممين، وكل واحد شغال بنفس المكتبة ونفس الخامات.</p>
-        </div>
-        <div class="ent-card">
-          <h3>مكتبة وإعدادات خاصة</h3>
-          <p>بنضيف خاماتك وأكوادك وأبوابك للمكتبة، عشان أي مصمم عندك يطلع نفس النتيجة.</p>
-        </div>
-        <div class="ent-card">
-          <h3>بداية وتدريب للفريق</h3>
-          <p>جلسة نبدأ بيها مع المصممين، ومرجع مكتوب لكل خطوة في الشغل اليومي.</p>
-        </div>
-      </div>
-      <div class="ent-actions">
-        <div>
-          <strong>باقة على مقاس الشركة</strong>
-          <p>السعر والتفاصيل بتتحدد بعد ما نعرف عدد الأجهزة وطريقة شغلكم.</p>
-        </div>
-        <a class="btn btn-primary" data-contact="whatsapp" href="#">كلّمنا على واتساب</a>
-      </div>
-    </section>
-
-    <!-- ============ الختام ============ -->
-    <section class="section final">
-      <span class="eyebrow">ابدأ من أول مشروع</span>
-      <h2>صمّم مطبخ أول عميل، وشوف الفرق في الورشة</h2>
-      <p>جرّب البلاجن على مشروع حقيقي. لو مطلعش اللي محتاجه، كلّمنا وقولنا إيه الناقص — البلاجن بيتبني على شغل زي شغلك.</p>
-      <div class="hero-actions">
-        <a class="btn btn-orange btn-lg" href="#pricing">شوف الباقات</a>
-        <a class="btn btn-ghost btn-lg" data-contact="telegram" href="#">ادخل قناة التليجرام</a>
-      </div>
-    </section>
-
   </div>
+
+  <!-- ============================ قايمة القص ============================ -->
+  <section class="card" id="cut">
+    <div class="card-head">
+      <h2>قايمة القص</h2>
+      <span class="muted" id="cutMeta"></span>
+    </div>
+    <div class="table-wrap"><table id="cutTable"></table></div>
+    <p class="note" id="cutNote"></p>
+  </section>
+
+  <!-- ============================ التكلفة ============================ -->
+  <section class="card">
+    <div class="card-head">
+      <h2>تكلفة الوحدة</h2>
+      <span class="muted" id="priceMeta"></span>
+    </div>
+    <div class="table-wrap"><table id="priceTable"></table></div>
+    <div class="grand-inline" id="unitTotal"></div>
+  </section>
+
+  <!-- ============================ إجمالي المشروع ============================ -->
+  <section class="card" id="sum">
+    <div class="card-head">
+      <h2>إجمالي المشروع</h2>
+      <span class="muted" id="sumMeta"></span>
+    </div>
+    <div class="table-wrap"><table id="sumTable"></table></div>
+    <div class="grand" id="grand"></div>
+    <p class="note" id="sumNote"></p>
+  </section>
+
+  <footer class="foot">
+    <span id="footBrand">CABFLOW · كاب فلو</span>
+    <span class="dot">•</span>
+    <span id="footNote">الأسعار والمعدلات كلها في <code>js/config.js</code></span>
+  </footer>
 </main>
 
-<!-- ============ الفوتر ============ -->
-<footer>
-  <div class="container">
-    <div class="footer-card">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a class="brand" href="#top">
-            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="1" y="1" width="38" height="38" rx="11" fill="#182638"/>
-              <rect x="8.5" y="9" width="23" height="22" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/>
-              <path d="M20 9v22" stroke="#fff" stroke-width="1.8"/>
-              <path d="M8.5 17.5h23" stroke="#fff" stroke-width="1.8"/>
-              <circle cx="17" cy="13.2" r="1.1" fill="#ef851c"/>
-              <circle cx="23" cy="13.2" r="1.1" fill="#ef851c"/>
-              <rect x="13" y="21" width="4" height="1.6" rx=".8" fill="#ef851c"/>
-              <rect x="23" y="21" width="4" height="1.6" rx=".8" fill="#ef851c"/>
-            </svg>
-            <span class="brand-name" data-brand-en>CABFLOW</span>
-          </a>
-          <p>بلاجن سكتش أب للمطابخ والدريسنج ووحدات TV: تصميم الكابينة، قايمة القص، عرض السعر وتقارير التصنيع من نفس الملف.</p>
-        </div>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h4>الموقع</h4>
-            <a href="#features">المميزات</a>
-            <a href="#workflow">طريقة الشغل</a>
-            <a href="#pricing">الباقات</a>
-            <a href="#enterprise">للشركات</a>
-          </div>
-          <div class="footer-col">
-            <h4>تواصل</h4>
-            <a data-contact="whatsapp" href="#">واتساب</a>
-            <a data-contact="telegram" href="#">تليجرام</a>
-            <a data-contact="email" href="#" data-show-value>info@example.com</a>
-            <a class="ltr" data-contact="phone" href="#" data-show-value>+20 100 000 0000</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-text="year">2026</span> <span data-brand-ar>كاب فلو</span> — كل الحقوق محفوظة.</span>
-        <span>سكتش أب علامة تجارية لشركة Trimble. كاب فلو بلاجن مستقل ومالوش علاقة رسمية بيهم.</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- ============ أزرار التواصل العائمة ============ -->
-<div class="floating">
-  <a class="fab fab-wa" data-contact="whatsapp" href="#" aria-label="واتساب">
-    <span class="fab-tip">كلّمنا على واتساب</span>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .2.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2.2C6.6 2.2 2.2 6.6 2.2 12c0 1.7.5 3.4 1.3 4.8L2.2 21.8l5.1-1.3c1.4.8 3 1.2 4.7 1.2 5.4 0 9.8-4.4 9.8-9.8S17.4 2.2 12 2.2zm0 17.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3 0-4.5 3.7-8.1 8.1-8.1 4.5 0 8.1 3.7 8.1 8.1 0 4.5-3.6 8.1-8 8.1z"/></svg>
-  </a>
-  <a class="fab fab-tg" data-contact="telegram" href="#" aria-label="تليجرام">
-    <span class="fab-tip">قناة التليجرام</span>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.7 19c-.2 1-.9 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.7 12.8l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.2 1z"/></svg>
-  </a>
-</div>
+<!-- ============================ نسخة الطباعة ============================ -->
+<div id="printArea" class="print-only"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script src="js/config.js"></script>
-<script src="js/main.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
